@@ -121,6 +121,7 @@
   var pBackEl = document.querySelector('[data-portal-back]');
   var pGoEl = document.querySelector('[data-portal-go]');
   var doorsEl = document.querySelector('.doors');
+  var railEl = document.querySelector('.doors__rail');
   var doorEls = [].slice.call(document.querySelectorAll('.door'));
   var cursorEl = document.querySelector('.cursor');
   var cursorLabel = document.querySelector('.cursor__label');
@@ -172,13 +173,24 @@
     geo.k = Math.max(vw / r.width, vh / r.height) * 1.06;
     geo.top = r.top; geo.left = r.left; geo.right = r.right; geo.bottom = r.bottom;
     geo.vw = vw; geo.vh = vh; geo.radius = 126;
+    /* the point the camera pushes toward: the middle of the door we are entering */
+    geo.cx = r.left + r.width / 2;
+    geo.cy = r.top + r.height / 2;
+    if (railEl) {
+      var rr = railEl.getBoundingClientRect();
+      geo.rox = geo.cx - rr.left;
+      geo.roy = geo.cy - rr.top;
+    } else { geo.rox = 0; geo.roy = 0; }
   }
 
   function render(p) {
     pNow = p;
     var leaf = easeOut(seg(p, 0, .26));
     /* the room accelerates toward the camera, like walking through the frame */
-    var ap = Math.pow(seg(p, .08, .64), 1.35);
+    var ap = Math.pow(seg(p, .12, .72), 1.2);
+    /* the camera itself moves toward the door, so the frame grows past the lens */
+    var cam = 1 + .26 * seg(p, .02, .60);
+    var camStr = cam > 1.002 ? 'scale(' + cam.toFixed(4) + ')' : '';
     var content = easeOut(seg(p, .52, .96));
     var s = 1 + (geo.k - 1) * ap;
     if (doorsEl) {
@@ -202,7 +214,13 @@
     var oB = geo.bottom + (geo.vh - geo.bottom) * apB;
     var oRad = geo.radius * inv;
     var oRadB = 10 * inv;
+    if (railEl) {
+      railEl.style.transformOrigin = geo.rox.toFixed(1) + 'px ' + geo.roy.toFixed(1) + 'px';
+      railEl.style.transform = camStr;
+    }
     if (apertureEl) {
+      apertureEl.style.transformOrigin = geo.cx.toFixed(1) + 'px ' + geo.cy.toFixed(1) + 'px';
+      apertureEl.style.transform = camStr;
       apertureEl.style.opacity = seg(p, .05, .13).toFixed(3);
       apertureEl.style.setProperty('--ct', oT.toFixed(1) + 'px');
       apertureEl.style.setProperty('--cr', (geo.vw - oR).toFixed(1) + 'px');
@@ -219,6 +237,8 @@
       jambEl.style.width = (oR - oL).toFixed(1) + 'px';
       jambEl.style.height = (oB - oT).toFixed(1) + 'px';
       jambEl.style.borderRadius = oRad.toFixed(1) + 'px ' + oRad.toFixed(1) + 'px ' + oRadB.toFixed(1) + 'px ' + oRadB.toFixed(1) + 'px';
+      jambEl.style.transformOrigin = (geo.cx - oL).toFixed(1) + 'px ' + (geo.cy - oT).toFixed(1) + 'px';
+      jambEl.style.transform = camStr;
       jambEl.style.opacity = (seg(p, .04, .14) * (1 - seg(p, .72, .92))).toFixed(3);
     }
     if (innerEl) {
