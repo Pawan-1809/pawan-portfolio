@@ -111,6 +111,8 @@
   var portalEl = document.querySelector('[data-portal]');
   var scrimEl = document.querySelector('[data-portal-scrim]');
   var apertureEl = document.querySelector('[data-portal-aperture]');
+  var jambEl = document.querySelector('[data-portal-jamb]');
+  var innerEl = document.querySelector('[data-portal-inner]');
   var cardsEl = document.querySelector('[data-portal-cards]');
   var pNumEl = document.querySelector('[data-portal-num]');
   var pCapEl = document.querySelector('[data-portal-cap]');
@@ -167,29 +169,64 @@
     geo.w = r.width; geo.h = r.height;
     geo.dx = (vw / 2) - (r.left + r.width / 2);
     geo.dy = (vh / 2) - (r.top + r.height / 2);
-    geo.k = Math.max(vw / r.width, vh / r.height) * 1.08;
-    if (apertureEl) {
-      apertureEl.style.width = r.width + 'px';
-      apertureEl.style.height = r.height + 'px';
-      apertureEl.style.left = r.left + 'px';
-      apertureEl.style.top = r.top + 'px';
-    }
+    geo.k = Math.max(vw / r.width, vh / r.height) * 1.06;
+    geo.top = r.top; geo.left = r.left; geo.right = r.right; geo.bottom = r.bottom;
+    geo.vw = vw; geo.vh = vh; geo.radius = 126;
   }
 
   function render(p) {
     pNow = p;
-    var leaf = easeOut(seg(p, 0, .30));
-    var ap = easeInOut(seg(p, .24, .86));
-    var content = easeOut(seg(p, .56, .97));
+    var leaf = easeOut(seg(p, 0, .26));
+    /* the room accelerates toward the camera, like walking through the frame */
+    var ap = Math.pow(seg(p, .08, .64), 1.35);
+    var content = easeOut(seg(p, .52, .96));
     var s = 1 + (geo.k - 1) * ap;
     if (doorsEl) {
       doorsEl.style.setProperty('--p', p.toFixed(4));
       doorsEl.style.setProperty('--leaf', leaf.toFixed(4));
     }
+    /* one opening, described by its four edges: the room's mask and the door frame
+       both follow it, so the frame always sits exactly on the edge of the light */
+    var inv = 1 - ap;
+    var oT = geo.top * inv;
+    /* the opening also drifts to the middle of the screen, so a door near the edge
+       on a phone still grows into a centred doorway */
+    var w0 = geo.right - geo.left;
+    var wNow = w0 + (geo.vw - w0) * ap;
+    var c0 = (geo.left + geo.right) / 2;
+    var cNow = c0 * (1 - Math.pow(ap, .6)) + (geo.vw / 2) * Math.pow(ap, .6);
+    var oL = Math.max(0, cNow - wNow / 2);
+    var oR = Math.min(geo.vw, cNow + wNow / 2);
+    /* the sill reaches the floor early, the way a real doorway meets the ground */
+    var apB = Math.pow(ap, .5);
+    var oB = geo.bottom + (geo.vh - geo.bottom) * apB;
+    var oRad = geo.radius * inv;
+    var oRadB = 10 * inv;
     if (apertureEl) {
-      apertureEl.style.opacity = seg(p, .24, .40).toFixed(3);
+      apertureEl.style.opacity = seg(p, .05, .13).toFixed(3);
+      apertureEl.style.setProperty('--ct', oT.toFixed(1) + 'px');
+      apertureEl.style.setProperty('--cr', (geo.vw - oR).toFixed(1) + 'px');
+      apertureEl.style.setProperty('--cb', (geo.vh - oB).toFixed(1) + 'px');
+      apertureEl.style.setProperty('--cl', oL.toFixed(1) + 'px');
+      apertureEl.style.setProperty('--crad', oRad.toFixed(1) + 'px');
+      apertureEl.style.setProperty('--cradb', oRadB.toFixed(1) + 'px');
+      apertureEl.style.setProperty('--zoom', (1 + ap * .14).toFixed(4));
       apertureEl.style.setProperty('--ap2', ap.toFixed(4));
-      apertureEl.style.transform = 'translate3d(' + (geo.dx * ap).toFixed(2) + 'px,' + (geo.dy * ap).toFixed(2) + 'px,0) scale(' + s.toFixed(4) + ')';
+    }
+    if (jambEl) {
+      jambEl.style.left = oL.toFixed(1) + 'px';
+      jambEl.style.top = oT.toFixed(1) + 'px';
+      jambEl.style.width = (oR - oL).toFixed(1) + 'px';
+      jambEl.style.height = (oB - oT).toFixed(1) + 'px';
+      jambEl.style.borderRadius = oRad.toFixed(1) + 'px ' + oRad.toFixed(1) + 'px ' + oRadB.toFixed(1) + 'px ' + oRadB.toFixed(1) + 'px';
+      jambEl.style.opacity = (seg(p, .04, .14) * (1 - seg(p, .72, .92))).toFixed(3);
+    }
+    if (innerEl) {
+      innerEl.style.left = oL.toFixed(1) + 'px';
+      innerEl.style.top = oT.toFixed(1) + 'px';
+      innerEl.style.width = (oR - oL).toFixed(1) + 'px';
+      innerEl.style.height = (oB - oT).toFixed(1) + 'px';
+      innerEl.style.borderRadius = oRad.toFixed(1) + 'px ' + oRad.toFixed(1) + 'px ' + oRadB.toFixed(1) + 'px ' + oRadB.toFixed(1) + 'px';
     }
     if (portalEl) {
       portalEl.style.setProperty('--content', content.toFixed(4));
@@ -223,7 +260,7 @@
     measure(door);
     buildCards(key);
     portalEl.setAttribute('data-room', door.getAttribute('data-color') || 'amber');
-    if (apertureEl) apertureEl.style.willChange = 'transform, opacity';
+    [apertureEl, jambEl].forEach(function (el) { if (el) el.style.willChange = el === apertureEl ? 'clip-path, opacity' : 'transform, opacity'; });
     render(0);
     doorEls.forEach(function (d) { d.classList.remove('is-open'); });
     door.classList.add('is-open');
@@ -232,7 +269,7 @@
     portalEl.classList.add('is-open');
     portalEl.setAttribute('aria-hidden', 'false');
     animateTo(1, 1900, function () {
-      if (apertureEl) apertureEl.style.willChange = 'auto';
+      [apertureEl, jambEl].forEach(function (el) { if (el) el.style.willChange = 'auto'; });
       if (pBackEl) { try { pBackEl.focus({ preventScroll: true }); } catch (err) { pBackEl.focus(); } }
     });
   }
@@ -248,6 +285,9 @@
     function finishClose() {
       if (closed) return;
       closed = true;
+      /* land on the resting state even if the frames never ran */
+      if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+      render(0);
       if (portalEl) {
         portalEl.classList.remove('is-open');
         portalEl.setAttribute('aria-hidden', 'true');
