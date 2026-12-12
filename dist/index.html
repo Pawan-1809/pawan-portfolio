@@ -673,7 +673,9 @@ html[data-theme="dark"] .dsa__hero{background:rgba(255,255,255,.03)}
 .dsa__side{display:grid;gap:1rem}
 .dsa__rating{border:1px solid var(--line);border-radius:18px;padding:1.1rem 1.3rem;display:grid;gap:.15rem}
 .dsa__rating-k{font-family:var(--mono);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-.dsa__rating b{font-size:2.3rem;font-weight:500;letter-spacing:-.03em;line-height:1.1}
+.dsa__rating > b{font-size:2.3rem;font-weight:500;letter-spacing:-.03em;line-height:1.1}
+.dsa__rating .dsa__legend{font-size:.78rem;margin-top:.2rem}
+.dsa__rating .dsa__legend b{font-size:.82rem;color:var(--ink);font-weight:500}
 .dsa__rating-sub{font-size:.8rem;color:var(--muted)}
 .dsa__platforms{display:grid;gap:.55rem;list-style:none}
 .dsa__platforms li{display:grid;grid-template-columns:7.4rem 1fr 2.4rem;align-items:center;gap:.8rem;font-size:.85rem}
@@ -722,6 +724,195 @@ html[data-theme="dark"] .dsa__hero{background:rgba(255,255,255,.03)}
   .dsa__topics li{grid-template-columns:7.6rem 1fr 2.2rem;gap:.6rem;font-size:.8rem}
 }
 
+/* ---------- code section: two halves ---------- */
+.code__part{
+  display:flex;align-items:center;gap:.7rem;font-family:var(--mono);font-size:.66rem;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--muted);margin:clamp(2rem,5vh,3.2rem) 0 1.1rem;
+  padding-top:clamp(1.2rem,3vh,1.8rem);border-top:1px solid var(--line);
+}
+.code__part b{color:var(--brass);font-weight:400}
+.dev__langbar{display:flex;height:12px;border-radius:99px;overflow:hidden;background:var(--line);margin:.55rem 0 1rem}
+.dev__langbar i{display:block;height:100%;width:0;transition:width 1.1s var(--e)}
+.dev__langbar .l-js{background:#C9A66B}
+.dev__langbar .l-py{background:#8FA37A}
+.dev__langbar .l-css{background:#A8501F}
+.dev__langbar .l-html{background:#6E7F5C}
+.dev__langbar .l-nb{background:#43273B}
+.dev__langbar .l-other{background:#B9B2AC}
+.dev__repos{list-style:none;display:grid}
+.dev__repos li{display:grid;gap:.2rem;padding:.72rem 0;border-bottom:1px solid var(--line)}
+.dev__repos li:last-child{border-bottom:0}
+.dev__repos a{display:grid;gap:.18rem}
+.dev__repos b{font-weight:500;font-size:.95rem;letter-spacing:-.01em}
+.dev__repos a span{font-size:.82rem;color:var(--muted)}
+.dev__langs{font-family:var(--mono);font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--brass)!important}
+.dev__repos a:hover b{color:var(--brass)}
+/* ==========================================================================
+   v3 · cinematic door portal + skill cards
+   ========================================================================== */
+
+html.portal-lock{overflow:hidden}
+
+/* the world dims as you step in */
+.portal__scrim{
+  position:fixed;inset:0;z-index:80;background:#140C06;opacity:0;pointer-events:none;
+  transition:opacity .18s linear;
+}
+.portal{position:fixed;inset:0;z-index:90;pointer-events:none;visibility:hidden}
+.portal.is-open{visibility:visible;pointer-events:auto}
+
+/* the doorway itself, grown until it is the whole screen */
+.portal__aperture{
+  position:fixed;overflow:hidden;transform-origin:50% 50%;will-change:transform,opacity;
+  border-radius:126px 126px 8px 8px;opacity:0;
+  background:radial-gradient(120% 86% at 50% 0%,#FFEBC6 0%,#F3C28C 13%,#C98A50 30%,#8A5326 48%,#4A2A12 70%,#241206 88%,#170C04 100%);
+}
+.pa__lamp,.pa__shelf,.pa__plant,.pa__rug{opacity:calc(1 - var(--ap2,0) * 1.6)}
+.pa__lamp{position:absolute;left:50%;top:0;width:1px;height:22%;background:rgba(255,240,214,.5);transform:translateX(-50%)}
+.pa__lamp::after{
+  content:"";position:absolute;left:50%;bottom:-13px;width:34px;height:34px;transform:translateX(-50%);
+  border-radius:50%;background:radial-gradient(circle,#FFF8E8,#FFC97D 50%,rgba(255,201,125,0) 72%);
+}
+.pa__shelf{position:absolute;left:14%;right:14%;top:40%;height:2px;background:rgba(255,228,187,.34)}
+.pa__shelf i{position:absolute;bottom:2px;width:9%;height:13px;border-radius:1px;background:rgba(255,216,163,.32)}
+.pa__shelf i:nth-child(1){left:8%}
+.pa__shelf i:nth-child(2){left:29%;height:18px}
+.pa__shelf i:nth-child(3){left:52%;height:11px}
+.pa__shelf i:nth-child(4){left:74%;height:16px}
+.pa__plant{
+  position:absolute;left:10%;bottom:11%;width:14%;height:21%;
+  background:radial-gradient(closest-side at 50% 100%,rgba(63,84,48,.75),rgba(63,84,48,0));
+  border-radius:50% 50% 20% 20%/70% 70% 30% 30%;transform:rotate(-8deg);
+}
+.pa__rug{
+  position:absolute;left:22%;right:22%;bottom:3%;height:8%;border-radius:50%;
+  background:radial-gradient(ellipse at 50% 50%,rgba(255,206,150,.42),rgba(255,206,150,0) 70%);
+}
+.pa__floor{position:absolute;left:-20%;right:-20%;bottom:0;height:26%;
+  background:linear-gradient(180deg,rgba(74,42,18,0),#3A2010 42%,#1A0D05)}
+
+.portal__glow{
+  position:fixed;inset:0;pointer-events:none;opacity:var(--glow,0);
+  background:
+    radial-gradient(46% 34% at 50% 6%,rgba(255,232,190,.5),rgba(255,214,150,.12) 46%,rgba(255,200,130,0) 74%),
+    radial-gradient(120% 60% at 50% 100%,rgba(20,10,4,.55),rgba(20,10,4,0) 60%);
+}
+.portal__vig{
+  position:fixed;inset:0;pointer-events:none;opacity:var(--vig,0);
+  background:radial-gradient(ellipse at 50% 32%,rgba(0,0,0,0) 32%,rgba(16,8,3,.44) 66%,rgba(9,4,2,.8) 100%);
+}
+.portal__motes{position:fixed;inset:0;pointer-events:none;opacity:var(--motes,0)}
+.portal__motes i{
+  position:absolute;width:3px;height:3px;border-radius:50%;background:rgba(255,226,178,.55);
+  box-shadow:0 0 8px rgba(255,206,140,.5);animation:mote 9s linear infinite;
+}
+.portal__motes i:nth-child(1){left:22%;top:38%;animation-delay:-1s}
+.portal__motes i:nth-child(2){left:34%;top:26%;animation-delay:-3s;width:2px;height:2px}
+.portal__motes i:nth-child(3){left:48%;top:44%;animation-delay:-5s}
+.portal__motes i:nth-child(4){left:63%;top:30%;animation-delay:-2s;width:2px;height:2px}
+.portal__motes i:nth-child(5){left:74%;top:52%;animation-delay:-6s}
+.portal__motes i:nth-child(6){left:29%;top:62%;animation-delay:-4s;width:2px;height:2px}
+.portal__motes i:nth-child(7){left:57%;top:68%;animation-delay:-7s}
+.portal__motes i:nth-child(8){left:82%;top:36%;animation-delay:-8s;width:2px;height:2px}
+.portal__motes i:nth-child(9){left:14%;top:48%;animation-delay:-2.5s}
+@keyframes mote{
+  0%{transform:translate3d(0,0,0);opacity:0}
+  18%{opacity:.9}
+  100%{transform:translate3d(14px,-46px,0);opacity:0}
+}
+
+.portal__content{
+  position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:center;
+  gap:clamp(1.1rem,2.8vh,2rem);
+  padding:clamp(2rem,6vh,4.2rem) clamp(1.1rem,5vw,4.5rem);
+  opacity:var(--content,0);transform:translateY(calc((1 - var(--content,0)) * 26px));
+  pointer-events:none;overflow-y:auto;
+}
+.portal.is-open .portal__content{pointer-events:auto}
+.portal__head{max-width:54rem}
+.portal__kicker{
+  font-family:var(--mono);font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(255,232,199,.55);
+}
+.portal__kicker b{color:#F0C583;font-weight:500}
+.portal__title{
+  margin-top:.55rem;font-size:clamp(1.85rem,5vw,3.3rem);font-weight:500;letter-spacing:-.035em;
+  line-height:1.02;color:#FFF6E8;
+}
+.portal__sub{margin-top:.45rem;font-size:.85rem;color:rgba(255,236,208,.52)}
+.portal__cards{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:clamp(.5rem,1.1vw,.85rem);max-width:66rem;
+}
+.pcard{
+  position:relative;display:grid;gap:.3rem;
+  padding:clamp(.75rem,1.5vw,1.05rem) clamp(.8rem,1.6vw,1.1rem) clamp(1.05rem,2vw,1.35rem);
+  border-radius:14px;border:1px solid rgba(255,236,208,.14);
+  background:linear-gradient(160deg,rgba(255,244,228,.1),rgba(255,244,228,.025));
+  -webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);
+  box-shadow:0 18px 34px -26px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.07);
+  opacity:0;transform:translateY(16px) scale(.985);
+  transition:border-color .4s var(--e),background .4s var(--e),transform .4s var(--e);
+}
+.portal.is-live .pcard{
+  opacity:1;transform:none;
+  animation:pcardIn .62s var(--e) backwards;
+  animation-delay:calc(.08s + var(--i,0) * 55ms);
+}
+@keyframes pcardIn{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+.pcard:hover{
+  border-color:rgba(255,214,150,.5);
+  background:linear-gradient(160deg,rgba(255,240,215,.18),rgba(255,240,215,.05));
+  transform:translateY(-3px);
+}
+.pcard__n{font-family:var(--mono);font-size:.6rem;letter-spacing:.16em;color:rgba(240,197,131,.72)}
+.pcard__name{font-size:clamp(.88rem,1.5vw,1.02rem);font-weight:500;letter-spacing:-.01em;line-height:1.28;color:#FFF6E8}
+.pcard__cat{
+  font-family:var(--mono);font-size:.55rem;letter-spacing:.14em;text-transform:uppercase;
+  color:rgba(255,236,208,.42);
+}
+.pcard__rule{
+  position:absolute;left:clamp(.8rem,1.6vw,1.1rem);right:clamp(.8rem,1.6vw,1.1rem);bottom:.62rem;height:1px;
+  background:linear-gradient(90deg,rgba(240,197,131,.5),rgba(240,197,131,0));
+}
+.portal__foot{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}
+.portal__back,.portal__go{
+  display:inline-flex;align-items:center;gap:.5rem;font-size:.85rem;padding:.62rem 1.05rem;border-radius:999px;
+  border:1px solid rgba(255,236,208,.22);color:#FFF3E2;background:rgba(255,244,228,.06);
+  cursor:pointer;font-family:inherit;transition:background .3s,color .3s,transform .3s;
+}
+.portal__back:hover,.portal__go:hover{background:#FFF3E2;color:#2A1608;transform:translateY(-2px)}
+.portal__back:focus-visible,.portal__go:focus-visible{outline:2px solid rgba(240,197,131,.8);outline-offset:3px}
+
+/* the corridor recedes behind you */
+.doors.is-entering .doors__rail{
+  transform:scale(calc(1 - .05 * var(--p,0)));
+  filter:blur(calc(var(--p,0) * 2px));
+  opacity:calc(1 - .6 * var(--p,0));
+}
+.doors.is-entering .wrap{opacity:calc(1 - .55 * var(--p,0))}
+.doors.is-entering .door.is-open .door__panel{
+  transform:rotateY(calc(-58deg - var(--leaf,0) * 47deg));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),-22px 22px 46px -22px rgba(0,0,0,.72);
+}
+.doors.is-entering .door.is-open .door__room{opacity:1;filter:brightness(calc(1 + var(--leaf,0) * .4))}
+.doors.is-entering .door.is-open .door__spill{opacity:calc(1 - var(--p,0))}
+
+@media (max-width:1023.98px){
+  .portal__cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:767.98px){
+  .portal__content{justify-content:flex-start;padding-top:clamp(2.6rem,10vh,5rem);gap:.85rem}
+  .portal__cards{gap:.5rem}
+  .pcard{padding:.7rem .75rem 1rem;border-radius:12px}
+  .pcard__name{font-size:.85rem}
+  .pcard__cat{font-size:.5rem;letter-spacing:.1em}
+}
+@media (prefers-reduced-motion:reduce){
+  .portal__motes{display:none}
+  .portal.is-live .pcard{animation:none}
+}
+
 </style>
 </head>
 <body>
@@ -740,7 +931,7 @@ html[data-theme="dark"] .dsa__hero{background:rgba(255,255,255,.03)}
     <a href="#home">Home</a>
     <a href="#doors">Skills</a>
     <a href="#work">Work</a>
-    <a href="#dsa">DSA</a>
+    <a href="#code">Code</a>
     <a href="#story">My story</a>
     <a href="#contact">Contact</a>
   </nav>
@@ -759,7 +950,7 @@ html[data-theme="dark"] .dsa__hero{background:rgba(255,255,255,.03)}
   <a href="#home">Home</a>
   <a href="#doors">Skills</a>
   <a href="#work">Work</a>
-  <a href="#dsa">DSA</a>
+  <a href="#code">Code</a>
   <a href="#story">My story</a>
   <a href="#contact">Contact</a>
   <div class="sheet__foot">
@@ -831,7 +1022,7 @@ html[data-theme="dark"] .dsa__hero{background:rgba(255,255,255,.03)}
     <div class="wrap">
       <p class="eyebrow eyebrow--center rv"><i></i>What I do</p>
       <h2 class="doors__h2 rv">Magic happens<br /><em>behind the doors</em></h2>
-      <p class="doors__sub rv">Five doors, one corridor. Hover a door and it swings open, warm light and all.</p>
+      <p class="doors__sub rv">Five doors, one corridor. Hover and the leaf swings; step through and the room takes the whole screen.</p>
     </div>
 
     <div class="doors__rail" data-doors>
@@ -922,16 +1113,6 @@ html[data-theme="dark"] .dsa__hero{background:rgba(255,255,255,.03)}
       </article>
     </div>
 
-    <div class="wrap">
-      <div class="skillbox" data-skillbox>
-        <div class="skillbox__inner">
-          <p class="skillbox__kicker">Behind this door</p>
-          <h3 class="skillbox__title" data-skill-title>Web Development</h3>
-          <ul class="skillbox__list" data-skill-list></ul>
-          <a class="skillbox__go" href="#work">See the work <span aria-hidden="true">→</span></a>
-        </div>
-      </div>
-    </div>
   </section>
 
   <!-- WORK -->
@@ -1069,15 +1250,17 @@ html[data-theme="dark"] .dsa__hero{background:rgba(255,255,255,.03)}
   </section>
 
   <!-- DSA -->
-  <section class="dsa" id="dsa">
+  <section class="dsa" id="code">
     <div class="wrap">
       <div class="dsa__head">
         <div>
-          <p class="eyebrow rv"><i></i>Problem solving</p>
-          <h2 class="dsa__h2 rv">471 problems.<br /><em>44 days without a gap.</em></h2>
+          <p class="eyebrow rv"><i></i>Code, in numbers</p>
+          <h2 class="dsa__h2 rv">471 problems.<br /><em>894 contributions.</em></h2>
         </div>
-        <p class="dsa__note rv">Read live off my <a href="https://codolio.com/profile/Pawan8710" target="_blank" rel="noopener">Codolio profile</a>, which tracks LeetCode, GeeksForGeeks, Code360, CodeChef and HackerRank together.</p>
+        <p class="dsa__note rv">Both halves read live off my <a href="https://codolio.com/profile/Pawan8710" target="_blank" rel="noopener">Codolio profile</a>: problem solving across five judges, and development activity straight from <a href="https://github.com/Pawan-1809" target="_blank" rel="noopener">GitHub</a>.</p>
       </div>
+
+      <p class="code__part"><b>01</b> Problem solving</p>
 
       <div class="dsa__grid">
         <div class="dsa__hero rv">
@@ -1135,6 +1318,45 @@ html[data-theme="dark"] .dsa__hero{background:rgba(255,255,255,.03)}
           <a class="dsa__link" href="https://codolio.com/profile/Pawan8710" target="_blank" rel="noopener">Full breakdown on Codolio →</a>
         </div>
       </div>
+
+      <p class="code__part"><b>02</b> Building</p>
+
+      <div class="dsa__grid">
+        <div class="dsa__hero rv">
+          <div class="dsa__big tnum"><span data-count="894">0</span></div>
+          <p class="dsa__big-k">contributions on GitHub</p>
+          <div class="dsa__mini">
+            <div><b class="tnum">892</b><span>commits</span></div>
+            <div><b class="tnum">43</b><span>stars earned</span></div>
+            <div><b class="tnum">7</b><span>pull requests</span></div>
+          </div>
+          <div class="dsa__mini">
+            <div><b class="tnum">139</b><span>active days</span></div>
+            <div><b class="tnum">13</b><span>best streak</span></div>
+            <div><b class="tnum">3</b><span>issues filed</span></div>
+          </div>
+          <div class="dsa__streak" data-streak="13" aria-hidden="true"></div>
+          <p class="dsa__streak-k">13 days in a row, best run</p>
+        </div>
+
+        <div class="dsa__side">
+          <div class="dsa__rating rv">
+            <span class="dsa__rating-k">What it is written in</span>
+            <div class="dev__langbar"><i class="l-js" style="--w:58%"></i><i class="l-py" style="--w:34%"></i><i class="l-css" style="--w:4%"></i><i class="l-html" style="--w:2%"></i><i class="l-nb" style="--w:1%"></i><i class="l-other" style="--w:1%"></i></div>
+            <ul class="dsa__legend" style="flex-wrap:wrap;gap:.45rem 1.1rem">
+              <li>JavaScript <b>58%</b></li><li>Python <b>34%</b></li><li>CSS <b>4%</b></li><li>HTML <b>2%</b></li><li>Jupyter <b>1%</b></li><li>Other <b>1%</b></li>
+            </ul>
+          </div>
+          <ul class="dev__repos">
+            <li class="rv"><a href="https://github.com/Pawan-1809/VibeCoded-ScrollyTelling" target="_blank" rel="noopener"><b>VibeCoded-ScrollyTelling</b><span>Scrollytelling portfolio, 120 frames tied to the scroll</span></a><span class="dev__langs">TypeScript · CSS · JavaScript</span></li>
+            <li class="rv"><a href="https://github.com/Pawan-1809/Tuition_help" target="_blank" rel="noopener"><b>Tuition_help</b><span>Connecting tutors with students</span></a><span class="dev__langs">Python · JavaScript · HTML · Docker</span></li>
+            <li class="rv"><a href="https://github.com/Pawan-1809/BloodConnect" target="_blank" rel="noopener"><b>BloodConnect</b><span>Connecting donors with the people who need them</span></a><span class="dev__langs">JavaScript · CSS · HTML</span></li>
+            <li class="rv"><a href="https://github.com/Pawan-1809/CMS" target="_blank" rel="noopener"><b>CMS</b><span>System to manage college workloads</span></a><span class="dev__langs">Python · JavaScript · Shell · Less</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <a class="dsa__link" href="https://github.com/Pawan-1809" target="_blank" rel="noopener">All of it on github.com/Pawan-1809 →</a>
     </div>
   </section>
 
@@ -1278,6 +1500,33 @@ html[data-theme="dark"] .dsa__hero{background:rgba(255,255,255,.03)}
   </section>
 </main>
 
+<!-- door portal: the room behind the door, full screen -->
+<div class="portal__scrim" data-portal-scrim aria-hidden="true"></div>
+<div class="portal" data-portal aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="portal-title">
+  <div class="portal__aperture" data-portal-aperture aria-hidden="true">
+    <span class="pa__lamp"></span>
+    <span class="pa__shelf"><i></i><i></i><i></i><i></i></span>
+    <span class="pa__plant"></span>
+    <span class="pa__rug"></span>
+    <span class="pa__floor"></span>
+  </div>
+  <span class="portal__glow" aria-hidden="true"></span>
+  <span class="portal__vig" aria-hidden="true"></span>
+  <div class="portal__motes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="portal__content">
+    <div class="portal__head">
+      <p class="portal__kicker"><b data-portal-num>01</b> · <span data-portal-cap>Web Development</span></p>
+      <h3 class="portal__title" id="portal-title" data-portal-title>Web Development</h3>
+      <p class="portal__sub" data-portal-sub>8 skills in this room</p>
+    </div>
+    <div class="portal__cards" data-portal-cards></div>
+    <div class="portal__foot">
+      <button class="portal__back" type="button" data-portal-back><span aria-hidden="true">←</span> Back to the corridor</button>
+      <a class="portal__go" href="#work" data-portal-go>See the work <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</div>
+
 <script defer>
 /* Pawan Kumar — portfolio interactions */
 (function () {
@@ -1370,72 +1619,209 @@ html[data-theme="dark"] .dsa__hero{background:rgba(255,255,255,.03)}
     }, 2800);
   }
 
-  /* ---------------- doors + skill panel ---------------- */
+  /* ---------------- doors: cinematic entry + skill cards ---------------- */
   var SKILLS = {
-    web: { title: 'Web Development', items: ['React.js', 'TypeScript', 'HTML5 & CSS3', 'Next.js', 'Responsive interfaces', 'REST API design', 'Accessibility basics', 'Figma to code'] },
-    backend: { title: 'Backend & APIs', items: ['Node.js & Express', 'Django & DRF', 'FastAPI & Flask', 'PostgreSQL', 'MongoDB & Mongoose', 'Redis', 'JWT auth & roles', 'Socket.IO'] },
-    ai: { title: 'AI & Machine Learning', items: ['Python', 'TensorFlow', 'scikit-learn', 'MobileNetV2', '3D CNNs', 'Model serving with FastAPI', 'Data cleaning', 'PWA delivery'] },
-    cloud: { title: 'Cloud & DevOps', items: ['Docker', 'AWS basics', 'Vercel & Render deploys', 'CI/CD pipelines', 'Postman collections', 'Unit testing', 'Environment handling', 'Git workflows'] },
-    dsa: { title: 'Problem Solving', items: ['C++', '471 problems solved', 'Arrays, graphs, DP', 'Time & space analysis', 'Operating systems', 'DBMS', 'Computer networks', 'OOP & design patterns'] }
+    web: { num: '01', title: 'Web Development', items: [
+      ['React.js', 'Framework'], ['TypeScript', 'Language'], ['HTML5 & CSS3', 'Markup & styling'], ['Next.js', 'Framework'],
+      ['Responsive interfaces', 'Practice'], ['REST API design', 'Concept'], ['Accessibility basics', 'Practice'], ['Figma to code', 'Workflow']] },
+    backend: { num: '02', title: 'Backend & APIs', items: [
+      ['Node.js & Express', 'Framework'], ['Django & DRF', 'Framework'], ['FastAPI & Flask', 'Framework'], ['PostgreSQL', 'Database'],
+      ['MongoDB & Mongoose', 'Database'], ['Redis', 'Cache'], ['JWT auth & roles', 'Security'], ['Socket.IO', 'Realtime']] },
+    ai: { num: '03', title: 'AI & Machine Learning', items: [
+      ['Python', 'Language'], ['TensorFlow', 'Library'], ['scikit-learn', 'Library'], ['MobileNetV2', 'Model'],
+      ['3D CNNs', 'Model'], ['FastAPI serving', 'Deployment'], ['Data cleaning', 'Practice'], ['PWA delivery', 'Practice']] },
+    cloud: { num: '04', title: 'Cloud & DevOps', items: [
+      ['Docker', 'Tooling'], ['AWS basics', 'Cloud'], ['Vercel & Render deploys', 'Deployment'], ['CI/CD pipelines', 'Workflow'],
+      ['Postman collections', 'Testing'], ['Unit testing', 'Practice'], ['Environment handling', 'Practice'], ['Git workflows', 'Workflow']] },
+    dsa: { num: '05', title: 'Problem Solving', items: [
+      ['C++', 'Language'], ['471 problems solved', 'Record'], ['Arrays, graphs, DP', 'Topics'], ['Time & space analysis', 'Concept'],
+      ['Operating systems', 'Coursework'], ['DBMS', 'Coursework'], ['Computer networks', 'Coursework'], ['OOP & design patterns', 'Concept']] }
   };
-  var skTitle = document.querySelector('[data-skill-title]');
-  var skList = document.querySelector('[data-skill-list]');
+
+  var portalEl = document.querySelector('[data-portal]');
+  var scrimEl = document.querySelector('[data-portal-scrim]');
+  var apertureEl = document.querySelector('[data-portal-aperture]');
+  var cardsEl = document.querySelector('[data-portal-cards]');
+  var pNumEl = document.querySelector('[data-portal-num]');
+  var pCapEl = document.querySelector('[data-portal-cap]');
+  var pTitleEl = document.querySelector('[data-portal-title]');
+  var pSubEl = document.querySelector('[data-portal-sub]');
+  var pBackEl = document.querySelector('[data-portal-back]');
+  var pGoEl = document.querySelector('[data-portal-go]');
+  var doorsEl = document.querySelector('.doors');
+  var doorEls = [].slice.call(document.querySelectorAll('.door'));
   var cursorEl = document.querySelector('.cursor');
   var cursorLabel = document.querySelector('.cursor__label');
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  function paintSkill(key) {
+  var geo = { w: 200, h: 420, dx: 0, dy: 0, k: 6 };
+  var pNow = 0, rafId = null, isOpen = false, lastDoor = null;
+
+  function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function seg(p, a, b) { return clamp01((p - a) / (b - a)); }
+  function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+  function easeInOut(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+
+  function buildCards(key) {
     var s = SKILLS[key];
-    if (!s || !skList || !skTitle) return;
-    skTitle.textContent = s.title;
-    skList.innerHTML = '';
-    s.items.forEach(function (item, i) {
-      var li = document.createElement('li');
-      li.textContent = item;
-      li.className = 'is-new';
-      li.style.animationDelay = (i * 28) + 'ms';
-      skList.appendChild(li);
+    if (!s || !cardsEl) return;
+    if (pNumEl) pNumEl.textContent = s.num;
+    if (pCapEl) pCapEl.textContent = s.title;
+    if (pTitleEl) pTitleEl.textContent = s.title;
+    if (pSubEl) pSubEl.textContent = s.items.length + ' skills in this room';
+    cardsEl.innerHTML = '';
+    s.items.forEach(function (it, i) {
+      var card = document.createElement('article');
+      card.className = 'pcard';
+      card.style.setProperty('--i', i);
+      var n = document.createElement('span');
+      n.className = 'pcard__n';
+      n.textContent = ('0' + (i + 1)).slice(-2);
+      var name = document.createElement('h4');
+      name.className = 'pcard__name';
+      name.textContent = it[0];
+      var cat = document.createElement('span');
+      cat.className = 'pcard__cat';
+      cat.textContent = it[1];
+      var rule = document.createElement('span');
+      rule.className = 'pcard__rule';
+      card.appendChild(n); card.appendChild(name); card.appendChild(cat); card.appendChild(rule);
+      cardsEl.appendChild(card);
     });
   }
 
-  var doorEls = [].slice.call(document.querySelectorAll('.door'));
+  function measure(door) {
+    var room = door.querySelector('.door__room') || door.querySelector('.door__arch');
+    var r = room.getBoundingClientRect();
+    var vw = window.innerWidth, vh = window.innerHeight;
+    geo.w = r.width; geo.h = r.height;
+    geo.dx = (vw / 2) - (r.left + r.width / 2);
+    geo.dy = (vh / 2) - (r.top + r.height / 2);
+    geo.k = Math.max(vw / r.width, vh / r.height) * 1.08;
+    if (apertureEl) {
+      apertureEl.style.width = r.width + 'px';
+      apertureEl.style.height = r.height + 'px';
+      apertureEl.style.left = r.left + 'px';
+      apertureEl.style.top = r.top + 'px';
+    }
+  }
+
+  function render(p) {
+    pNow = p;
+    var leaf = easeOut(seg(p, 0, .34));
+    var ap = easeInOut(seg(p, .28, .84));
+    var content = easeOut(seg(p, .52, .94));
+    var s = 1 + (geo.k - 1) * ap;
+    if (doorsEl) {
+      doorsEl.style.setProperty('--p', p.toFixed(4));
+      doorsEl.style.setProperty('--leaf', leaf.toFixed(4));
+    }
+    if (apertureEl) {
+      apertureEl.style.opacity = seg(p, .24, .40).toFixed(3);
+      apertureEl.style.setProperty('--ap2', ap.toFixed(4));
+      apertureEl.style.transform = 'translate3d(' + (geo.dx * ap).toFixed(2) + 'px,' + (geo.dy * ap).toFixed(2) + 'px,0) scale(' + s.toFixed(4) + ')';
+    }
+    if (portalEl) {
+      portalEl.style.setProperty('--content', content.toFixed(4));
+      portalEl.style.setProperty('--vig', seg(p, .34, .9).toFixed(4));
+      portalEl.style.setProperty('--motes', seg(p, .5, .95).toFixed(4));
+      portalEl.style.setProperty('--glow', easeOut(seg(p, .34, .92)).toFixed(4));
+      if (p > .55 && !portalEl.classList.contains('is-live')) portalEl.classList.add('is-live');
+      if (p < .45 && portalEl.classList.contains('is-live')) portalEl.classList.remove('is-live');
+    }
+    if (scrimEl) scrimEl.style.opacity = (0.62 * easeOut(seg(p, .04, .6))).toFixed(3);
+  }
+
+  function animateTo(target, ms, done) {
+    if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+    if (reduceMotion) { render(target); if (done) done(); return; }
+    var from = pNow, t0 = performance.now();
+    function step(now) {
+      var t = clamp01((now - t0) / ms);
+      var e = target > from ? easeOut(t) : easeInOut(t);
+      render(from + (target - from) * e);
+      if (t < 1) { rafId = requestAnimationFrame(step); }
+      else { rafId = null; if (done) done(); }
+    }
+    rafId = requestAnimationFrame(step);
+  }
+
+  function openDoor(door, key) {
+    if (isOpen || !portalEl || !door) return;
+    isOpen = true;
+    lastDoor = door;
+    measure(door);
+    buildCards(key);
+    render(0);
+    doorEls.forEach(function (d) { d.classList.remove('is-open'); });
+    door.classList.add('is-open');
+    if (doorsEl) doorsEl.classList.add('is-entering');
+    document.documentElement.classList.add('portal-lock');
+    portalEl.classList.add('is-open');
+    portalEl.setAttribute('aria-hidden', 'false');
+    animateTo(1, 1250, function () {
+      if (pBackEl) { try { pBackEl.focus({ preventScroll: true }); } catch (err) { pBackEl.focus(); } }
+    });
+  }
+
+  function closeDoor() {
+    if (!isOpen) return;
+    isOpen = false;
+    if (portalEl) portalEl.classList.remove('is-live');
+    if (document.activeElement && portalEl && portalEl.contains(document.activeElement)) {
+      try { document.activeElement.blur(); } catch (err) {}
+    }
+    animateTo(0, 820, function () {
+      if (portalEl) {
+        portalEl.classList.remove('is-open');
+        portalEl.setAttribute('aria-hidden', 'true');
+      }
+      if (doorsEl) doorsEl.classList.remove('is-entering');
+      document.documentElement.classList.remove('portal-lock');
+      doorEls.forEach(function (d) { d.classList.remove('is-open'); });
+      if (lastDoor) { try { lastDoor.focus({ preventScroll: true }); } catch (err) {} }
+    });
+  }
+
   doorEls.forEach(function (door) {
     var key = door.getAttribute('data-panel');
-    function on() {
-      doorEls.forEach(function (d) { d.classList.remove('is-hot'); });
+    function hot() {
+      doorEls.forEach(function (d) { if (d !== door) d.classList.remove('is-hot'); });
       door.classList.add('is-hot');
-      paintSkill(key);
       if (cursorEl) {
         cursorEl.classList.add('is-door');
-        if (cursorLabel) cursorLabel.textContent = 'Click to enter';
+        if (cursorLabel) cursorLabel.textContent = 'Step through';
       }
     }
-    door.addEventListener('mouseenter', on);
-    door.addEventListener('focus', on);
-    door.addEventListener('mouseleave', function () {
-      if (cursorEl) cursorEl.classList.remove('is-door');
-    });
-    door.addEventListener('blur', function () {
-      if (cursorEl) cursorEl.classList.remove('is-door');
-    });
-    door.addEventListener('click', function () {
-      var wasOpen = door.classList.contains('is-open');
-      doorEls.forEach(function (d) { d.classList.remove('is-open'); });
-      if (!wasOpen) {
-        door.classList.add('is-open');
-        paintSkill(key);
-        var box = document.querySelector('[data-skillbox]');
-        if (box) {
-          box.classList.remove('is-pulse');
-          void box.offsetWidth;
-          box.classList.add('is-pulse');
-        }
-      }
-    });
+    function cool() { if (cursorEl) cursorEl.classList.remove('is-door'); }
+    door.addEventListener('mouseenter', hot);
+    door.addEventListener('focus', hot);
+    door.addEventListener('mouseleave', cool);
+    door.addEventListener('blur', cool);
+    door.addEventListener('click', function () { openDoor(door, key); });
     door.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); door.click(); }
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDoor(door, key); }
     });
   });
-  paintSkill('web');
+
+  if (pBackEl) pBackEl.addEventListener('click', closeDoor);
+  if (pGoEl) pGoEl.addEventListener('click', function () { closeDoor(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeDoor(); });
+  if (portalEl) portalEl.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest || !t.closest('.portal__content')) closeDoor();
+  });
+  window.addEventListener('resize', function () { if (isOpen && lastDoor) measure(lastDoor); });
+
+  window.__portal = {
+    open: function (key) {
+      var d = doorEls.filter(function (x) { return x.getAttribute('data-panel') === key; })[0];
+      openDoor(d, key);
+    },
+    render: render,
+    close: closeDoor,
+    p: function () { return pNow; }
+  };
 
   /* ---------------- custom cursor ---------------- */
   if (cursorEl && window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
@@ -1781,20 +2167,21 @@ html[data-theme="dark"] .dsa__hero{background:rgba(255,255,255,.03)}
 
   /* ---------------- DSA section ---------------- */
   (function () {
-    var section = document.querySelector('#dsa');
+    var section = document.querySelector('#code');
     if (!section) return;
 
-    var streak = section.querySelector('[data-streak]');
-    if (streak) {
-      for (var i = 0; i < 44; i++) {
+    var streaks = [].slice.call(section.querySelectorAll('[data-streak]'));
+    streaks.forEach(function (streak) {
+      var n = parseInt(streak.getAttribute('data-streak'), 10) || 44;
+      for (var i = 0; i < n; i++) {
         var d = document.createElement('i');
         d.style.transitionDelay = (i * 18) + 'ms';
         streak.appendChild(d);
       }
-    }
+    });
 
-    var bars = [].slice.call(section.querySelectorAll('.dsa__p-bar i, .dsa__t-bar i, .dsa__stack i'));
-    var counter = section.querySelector('[data-count]');
+    var bars = [].slice.call(section.querySelectorAll('.dsa__p-bar i, .dsa__t-bar i, .dsa__stack i, .dev__langbar i'));
+    var counters = [].slice.call(section.querySelectorAll('[data-count]'));
     var started = false;
 
     function fillBars() {
@@ -1805,18 +2192,19 @@ html[data-theme="dark"] .dsa__hero{background:rgba(255,255,255,.03)}
     }
 
     function countUp() {
-      if (!counter) return;
-      var target = parseInt(counter.getAttribute('data-count'), 10) || 0;
-      if (reduce) { counter.textContent = target; return; }
-      var t0 = performance.now();
-      var dur = 1500;
-      function step(now) {
-        var k = Math.min(1, (now - t0) / dur);
-        var e = 1 - Math.pow(1 - k, 3);
-        counter.textContent = Math.round(target * e);
-        if (k < 1) requestAnimationFrame(step);
-      }
-      requestAnimationFrame(step);
+      counters.forEach(function (counter) {
+        var target = parseInt(counter.getAttribute('data-count'), 10) || 0;
+        if (reduce) { counter.textContent = target; return; }
+        var t0 = performance.now();
+        var dur = 1500;
+        function step(now) {
+          var k = Math.min(1, (now - t0) / dur);
+          var e = 1 - Math.pow(1 - k, 3);
+          counter.textContent = Math.round(target * e);
+          if (k < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
     }
 
     function start() {
@@ -1824,7 +2212,7 @@ html[data-theme="dark"] .dsa__hero{background:rgba(255,255,255,.03)}
       started = true;
       fillBars();
       countUp();
-      if (streak) streak.classList.add('is-in');
+      streaks.forEach(function (s) { s.classList.add('is-in'); });
     }
 
     if ('IntersectionObserver' in window) {

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Inline everything in portfolio-src into one self-contained index.html."""
+"""Inline index.html, the CSS, the JS and the images into one self-contained file."""
 import base64, pathlib, re, sys
 
-src = pathlib.Path(__file__).parent / "portfolio-src"
+src = pathlib.Path(__file__).parent
 out = pathlib.Path(__file__).parent / "dist"
 out.mkdir(exist_ok=True)
 
