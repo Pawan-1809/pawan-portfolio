@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Pawan Kumar — Full-Stack Developer</title>
+<meta name="description" content="Pawan Kumar — full-stack developer from Kolkata. MERN, Python and AI systems. B.Tech CSE (AI &amp; ML), Heritage Institute of Technology, 2027." />
+<meta name="theme-color" content="#E8E4E0" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__label"></span></div>
+
+<!-- hanging cord: pull to switch the lights -->
+<button class="cord" type="button" aria-label="Switch between light and dark mode" aria-pressed="false">
+  <canvas class="cord__cv" width="140" height="260" aria-hidden="true"></canvas>
+  <span class="cord__hint">pull the cord</span>
+</button>
+
+<header class="bar">
+  <a class="bar__brand" href="#home">Pawan<span>.</span></a>
+  <nav class="bar__nav" aria-label="Sections">
+    <a href="#home">Home</a>
+    <a href="#doors">Skills</a>
+    <a href="#work">Work</a>
+    <a href="#dsa">DSA</a>
+    <a href="#story">My story</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="bar__clock" title="Local time in Kolkata">
+    <span class="bar__clock-lbl">Local time</span>
+    <strong class="bar__clock-time tnum">--:--</strong>
+    <span class="bar__clock-sep"></span>
+    <span class="bar__clock-date">Kolkata</span>
+  </div>
+  <button class="bar__menu" type="button" aria-label="Open menu" aria-expanded="false">
+    <span></span><span></span>
+  </button>
+</header>
+
+<nav class="sheet" aria-label="Menu">
+  <a href="#home">Home</a>
+  <a href="#doors">Skills</a>
+  <a href="#work">Work</a>
+  <a href="#dsa">DSA</a>
+  <a href="#story">My story</a>
+  <a href="#contact">Contact</a>
+  <div class="sheet__foot">
+    <a href="mailto:pawankr16123114@gmail.com">pawankr16123114@gmail.com</a>
+    <span>Kolkata, India</span>
+  </div>
+</nav>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero__inner">
+      <div class="hero__copy">
+        <p class="eyebrow rv"><i></i>Full-stack developer · 2027 batch</p>
+        <h1 class="hero__h1">
+          <span class="hero__line rv">Hi, I&rsquo;m Pawan.</span>
+          <span class="hero__line hero__line--muted rv">I am a</span>
+        </h1>
+
+        <div class="pad rv" aria-live="polite">
+          <div class="pad__rings" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <div class="pad__body">
+            <div class="pad__stack">
+              <span class="pad__word is-on">Full-Stack Developer</span>
+              <span class="pad__word">MERN Developer</span>
+              <span class="pad__word">Python Developer</span>
+              <span class="pad__word">AI &amp; ML Engineer</span>
+              <span class="pad__word">Backend Engineer</span>
+            </div>
+            <span class="pad__count tnum"><b>01</b> / 05</span>
+          </div>
+        </div>
+
+        <div class="hero__ctas rv">
+          <a class="btn btn--solid" href="mailto:pawankr16123114@gmail.com">
+            Hire me
+            <span class="btn__badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+            </span>
+          </a>
+          <a class="btn btn--ghost" href="#work">See my work</a>
+        </div>
+      </div>
+
+      <div class="hero__stage">
+        <div class="stage" id="stage" data-drag>
+          <canvas id="scene"></canvas>
+          <div class="stage__fallback" aria-hidden="true">
+            <div class="orb"><span></span></div>
+          </div>
+          <div class="stage__tag">
+            <span class="stage__tag-dot"></span>drag to spin
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero__foot">
+      <span>Available for work</span>
+      <span class="hero__foot-mid">Kolkata, India · Remote-first</span>
+      <a href="#doors">Scroll to explore <span class="hero__arrow" aria-hidden="true">↓</span></a>
+    </div>
+  </section>
+
+  <!-- DOORS -->
+  <section class="doors" id="doors">
+    <div class="wrap">
+      <p class="eyebrow eyebrow--center rv"><i></i>What I do</p>
+      <h2 class="doors__h2 rv">Magic happens<br /><em>behind the doors</em></h2>
+      <p class="doors__sub rv">Five doors, one corridor. Hover a door and it swings open, warm light and all.</p>
+    </div>
+
+    <div class="doors__rail" data-doors>
+      <article class="door" data-color="navy" tabindex="0" data-panel="web">
+        <div class="door__arch">
+          <div class="door__room">
+            <span class="room__lamp"></span>
+            <span class="room__shelf"><i></i><i></i><i></i><i></i></span>
+            <span class="room__plant"></span>
+            <span class="room__rug"></span>
+          </div>
+          <div class="door__panel">
+            <span class="door__plate">Web<br />Development</span>
+            <span class="door__handle"><i></i></span>
+          </div>
+        </div>
+        <span class="door__spill" aria-hidden="true"></span>
+        <h3 class="door__cap"><b>01</b> Web</h3>
+        <p class="door__meta">8 skills</p>
+      </article>
+      <article class="door" data-color="plum" tabindex="0" data-panel="backend">
+        <div class="door__arch">
+          <div class="door__room">
+            <span class="room__lamp"></span>
+            <span class="room__shelf"><i></i><i></i><i></i><i></i></span>
+            <span class="room__plant"></span>
+            <span class="room__rug"></span>
+          </div>
+          <div class="door__panel">
+            <span class="door__plate">Backend<br />&amp; APIs</span>
+            <span class="door__handle"><i></i></span>
+          </div>
+        </div>
+        <span class="door__spill" aria-hidden="true"></span>
+        <h3 class="door__cap"><b>02</b> Backend</h3>
+        <p class="door__meta">8 skills</p>
+      </article>
+      <article class="door" data-color="sage" tabindex="0" data-panel="ai">
+        <div class="door__arch">
+          <div class="door__room">
+            <span class="room__lamp"></span>
+            <span class="room__shelf"><i></i><i></i><i></i><i></i></span>
+            <span class="room__plant"></span>
+            <span class="room__rug"></span>
+          </div>
+          <div class="door__panel">
+            <span class="door__plate">AI<br />&amp; ML</span>
+            <span class="door__handle"><i></i></span>
+          </div>
+        </div>
+        <span class="door__spill" aria-hidden="true"></span>
+        <h3 class="door__cap"><b>03</b> AI / ML</h3>
+        <p class="door__meta">8 skills</p>
+      </article>
+      <article class="door" data-color="rust" tabindex="0" data-panel="cloud">
+        <div class="door__arch">
+          <div class="door__room">
+            <span class="room__lamp"></span>
+            <span class="room__shelf"><i></i><i></i><i></i><i></i></span>
+            <span class="room__plant"></span>
+            <span class="room__rug"></span>
+          </div>
+          <div class="door__panel">
+            <span class="door__plate">Cloud<br />&amp; DevOps</span>
+            <span class="door__handle"><i></i></span>
+          </div>
+        </div>
+        <span class="door__spill" aria-hidden="true"></span>
+        <h3 class="door__cap"><b>04</b> Cloud</h3>
+        <p class="door__meta">8 skills</p>
+      </article>
+      <article class="door" data-color="ink" tabindex="0" data-panel="dsa">
+        <div class="door__arch">
+          <div class="door__room">
+            <span class="room__lamp"></span>
+            <span class="room__shelf"><i></i><i></i><i></i><i></i></span>
+            <span class="room__plant"></span>
+            <span class="room__rug"></span>
+          </div>
+          <div class="door__panel">
+            <span class="door__plate">Problem<br />Solving</span>
+            <span class="door__handle"><i></i></span>
+          </div>
+        </div>
+        <span class="door__spill" aria-hidden="true"></span>
+        <h3 class="door__cap"><b>05</b> DSA</h3>
+        <p class="door__meta">8 skills</p>
+      </article>
+    </div>
+
+    <div class="wrap">
+      <div class="skillbox" data-skillbox>
+        <div class="skillbox__inner">
+          <p class="skillbox__kicker">Behind this door</p>
+          <h3 class="skillbox__title" data-skill-title>Web Development</h3>
+          <ul class="skillbox__list" data-skill-list></ul>
+          <a class="skillbox__go" href="#work">See the work <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section class="work" id="work">
+    <div class="wrap">
+      <div class="work__head">
+        <div>
+          <p class="eyebrow rv"><i></i>Selected work</p>
+          <h2 class="work__h2 rv">Things I built<br /><em>and shipped</em></h2>
+        </div>
+        <p class="work__note rv">Six projects, all running in production. Live links and source are on each card.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card rv">
+          <a class="card__media" href="https://www.tuitionfinder.tech/" target="_blank" rel="noopener">
+            <img src="assets/img/p3.webp" alt="Abstract render: a stack of paper sheets and a glass sphere" loading="lazy" />
+          </a>
+          <div class="card__body">
+            <div class="card__row">
+              <h3 class="card__title">Tuition Help</h3>
+              <span class="card__year tnum">2026</span>
+            </div>
+            <p class="card__desc">Django marketplace connecting parents with home tutors: role-based auth with email and Google OAuth, tutor discovery with filters, a payment gateway, and Docker deployment on PostgreSQL and Redis.</p>
+            <ul class="chips">
+              <li>Django 5.1</li><li>PostgreSQL</li><li>Redis</li><li>Docker</li>
+            </ul>
+            <div class="card__links">
+              <a href="https://www.tuitionfinder.tech/" target="_blank" rel="noopener">tuitionfinder.tech</a>
+              <a href="https://github.com/Pawan-1809/Tuition_help" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card rv">
+          <a class="card__media" href="https://client-beige-ten.vercel.app/" target="_blank" rel="noopener">
+            <img src="assets/img/p2.webp" alt="Abstract render: glass tubes connected in a network" loading="lazy" />
+          </a>
+          <div class="card__body">
+            <div class="card__row">
+              <h3 class="card__title">BloodConnect</h3>
+              <span class="card__year tnum">2026</span>
+            </div>
+            <p class="card__desc">Full-stack MERN platform connecting blood donors, patients and hospitals: real-time matching, role-based JWT workflows and an automated donation lifecycle. Search got 40% faster after query tuning.</p>
+            <ul class="chips">
+              <li>React</li><li>Node.js</li><li>Express</li><li>MongoDB</li><li>Socket.IO</li>
+            </ul>
+            <div class="card__links">
+              <a href="https://client-beige-ten.vercel.app/" target="_blank" rel="noopener">Live site</a>
+              <a href="https://github.com/Pawan-1809/BloodConnect" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card rv">
+          <a class="card__media" href="https://agriai-under-development.vercel.app/" target="_blank" rel="noopener">
+            <img src="assets/img/p1.webp" alt="Abstract render: cream forms growing like a plant" loading="lazy" />
+          </a>
+          <div class="card__body">
+            <div class="card__row">
+              <h3 class="card__title">AgriAI</h3>
+              <span class="card__year tnum">2026</span>
+            </div>
+            <p class="card__desc">Farm management as a progressive web app: crop prediction with multi-task 3D CNNs at 92–96% accuracy, leaf disease detection with MobileNetV2, and fertiliser advice from a RandomForest model.</p>
+            <ul class="chips">
+              <li>FastAPI</li><li>Next.js</li><li>TensorFlow</li><li>scikit-learn</li>
+            </ul>
+            <div class="card__links">
+              <a href="https://agriai-under-development.vercel.app/" target="_blank" rel="noopener">Live site</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card rv">
+          <a class="card__media" href="https://secret-chat-1.onrender.com/" target="_blank" rel="noopener">
+            <img src="assets/img/secret-chat.webp" alt="Abstract render: glass speech bubbles sealed with a brass padlock" loading="lazy" />
+          </a>
+          <div class="card__body">
+            <div class="card__row">
+              <h3 class="card__title">Secret Chat</h3>
+              <span class="card__year tnum">2025</span>
+            </div>
+            <p class="card__desc">Anonymous real-time chat in TypeScript: public and private rooms with optional passwords, auto-generated usernames, typing indicators and live user counts, with messages held in memory only.</p>
+            <ul class="chips">
+              <li>TypeScript</li><li>React</li><li>Socket.IO</li><li>Node.js</li>
+            </ul>
+            <div class="card__links">
+              <a href="https://secret-chat-1.onrender.com/" target="_blank" rel="noopener">Live site</a>
+              <a href="https://github.com/Pawan-1809/Secret-Chat" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card rv">
+          <a class="card__media" href="https://cms-9dq2.onrender.com" target="_blank" rel="noopener">
+            <img src="assets/img/cms.webp" alt="Abstract render: a filing drawer of paper cards with brass clips" loading="lazy" />
+          </a>
+          <div class="card__body">
+            <div class="card__row">
+              <h3 class="card__title">College CMS</h3>
+              <span class="card__year tnum">2026</span>
+            </div>
+            <p class="card__desc">College management portal with role-based access, attendance tracking and grade management, built on Django REST Framework with 50+ templates over PostgreSQL and deployed on Render.</p>
+            <ul class="chips">
+              <li>Django</li><li>DRF</li><li>PostgreSQL</li><li>Render</li>
+            </ul>
+            <div class="card__links">
+              <a href="https://cms-9dq2.onrender.com" target="_blank" rel="noopener">Live site</a>
+              <a href="https://github.com/Pawan-1809/CMS" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card rv">
+          <a class="card__media" href="https://hitpl.vercel.app/" target="_blank" rel="noopener">
+            <img src="assets/img/hitpl.webp" alt="Abstract render: a brushed steel browser frame with brass rivets" loading="lazy" />
+          </a>
+          <div class="card__body">
+            <div class="card__row">
+              <h3 class="card__title">HITPL redesign</h3>
+              <span class="card__year tnum">2026</span>
+            </div>
+            <p class="card__desc">Full UI/UX redesign of Hiralal Industrial Technologies' site: new information architecture, a responsive layout and a rebuilt React + Vite front end.</p>
+            <ul class="chips">
+              <li>React</li><li>Vite</li><li>CSS</li>
+            </ul>
+            <div class="card__links">
+              <a href="https://hitpl.vercel.app/" target="_blank" rel="noopener">hitpl.vercel.app</a>
+              <a href="https://github.com/Pawan-1809/Website-Redesigned-for-HITPL" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section class="story" id="story">
+    <div class="wrap story__grid">
+      <div class="story__left">
+        <p class="eyebrow rv"><i></i>My story</p>
+        <h2 class="story__h2 rv">Let&rsquo;s go back in time.</h2>
+        <div class="year tnum" data-year aria-hidden="true"></div>
+        <div class="story__meta">
+          <span class="story__range" data-range>Jun 2026 — Aug 2026</span>
+          <span class="story__prog">
+            <span class="story__prog-n tnum" data-prog>01 / 05</span>
+            <span class="story__prog-line"><i data-prog-line></i></span>
+          </span>
+        </div>
+      </div>
+
+      <div class="story__right">
+        <div class="tl">
+          <span class="tl__line" aria-hidden="true"><i data-tl-fill></i></span>
+
+          <article class="tl__item is-active" data-year="2026" data-range="Jun 2026 — Aug 2026">
+            <span class="tl__dot" aria-hidden="true"></span>
+            <p class="tl__when">Jun 2026 — Aug 2026</p>
+            <h3 class="tl__role">Full Stack Developer Intern</h3>
+            <p class="tl__org">Seemanchal SmartVyapaar Consultancy · Hybrid</p>
+            <ul class="tl__list">
+              <li>Shipped a production full-stack app for a key client, from build to live deployment.</li>
+              <li>Added a CQRS-based architecture and reworked routing: about 35% faster reads, 25% less database load.</li>
+              <li>Closed 20+ production issues through systematic debugging and peer-reviewed changes.</li>
+            </ul>
+          </article>
+
+          <article class="tl__item" data-year="2025" data-range="Jul 2025 — Aug 2025">
+            <span class="tl__dot" aria-hidden="true"></span>
+            <p class="tl__when">Jul 2025 — Aug 2025</p>
+            <h3 class="tl__role">SDE Intern</h3>
+            <p class="tl__org">BlueStock-Fintech · Kolkata, India</p>
+            <ul class="tl__list">
+              <li>Worked inside Agile sprints, sat in 10+ code reviews and fixed 25+ bugs, cutting production issues by 27%.</li>
+              <li>Tuned database queries to bring latency down by 35%.</li>
+              <li>Built Django/DRF services with a modular microservice layout: 22% better API performance, 19% more throughput.</li>
+            </ul>
+          </article>
+
+          <article class="tl__item" data-year="2025" data-range="2024 — 2025">
+            <span class="tl__dot" aria-hidden="true"></span>
+            <p class="tl__when">2024 — 2025</p>
+            <h3 class="tl__role">Hackathons &amp; certifications</h3>
+            <p class="tl__org">IIT-BHU · Deloitte · Postman</p>
+            <ul class="tl__list">
+              <li>Serve Smart Hackathon 2025 finalist, top 14, organised by IIT-BHU.</li>
+              <li>Innovathon 2024 finalist.</li>
+              <li>Deloitte job simulation and Postman API Fundamentals certificates.</li>
+            </ul>
+          </article>
+
+          <article class="tl__item" data-year="2023" data-range="2023 — 2027">
+            <span class="tl__dot" aria-hidden="true"></span>
+            <p class="tl__when">2023 — 2027</p>
+            <h3 class="tl__role">B.Tech, Computer Science (AI &amp; ML)</h3>
+            <p class="tl__org">Heritage Institute of Technology, Kolkata · MAKAUT</p>
+            <ul class="tl__list">
+              <li>CGPA 8.76 / 10.</li>
+              <li>Coursework: operating systems, DBMS, computer networks, OOP, microservices.</li>
+            </ul>
+          </article>
+
+          <article class="tl__item" data-year="2020" data-range="2020 — 2022">
+            <span class="tl__dot" aria-hidden="true"></span>
+            <p class="tl__when">2020 — 2022</p>
+            <h3 class="tl__role">Higher Secondary, Science</h3>
+            <p class="tl__org">Yogoda Satsanga Mahavidyalaya, Ranchi · JAC Board</p>
+            <ul class="tl__list">
+              <li>82.4%.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <p class="eyebrow eyebrow--dark rv"><i></i>Available for new work</p>
+      <h2 class="contact__h2 rv">
+        <span data-headline>Need something built?</span>
+        <em>Let&rsquo;s make it happen.</em>
+      </h2>
+      <p class="contact__p rv">I&rsquo;m open to full-stack, backend and AI work, freelance or full-time. Tell me what you need and you&rsquo;ll hear back from me the same day.</p>
+
+      <form class="say" data-say>
+        <input class="say__input" type="email" name="email" placeholder="your@email.com" aria-label="Your email address" required />
+        <button class="btn btn--solid btn--light" type="submit">
+          Say hello
+          <span class="btn__badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+          </span>
+        </button>
+      </form>
+      <p class="say__msg" data-say-msg></p>
+
+      <ul class="links">
+        <li><a href="mailto:pawankr16123114@gmail.com">Email</a></li>
+        <li><a href="https://github.com/Pawan-1809" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/pawan-kumar-467a84244" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://codolio.com/profile/Pawan8710" target="_blank" rel="noopener">DSA profile</a></li>
+        <li><a href="https://pawan-portfolio-dev.vercel.app/" target="_blank" rel="noopener">Old site</a></li>
+      </ul>
+
+      <footer class="foot">
+        <div class="foot__col">
+          <p class="foot__k">Work</p>
+          <a href="#doors">Web Development</a>
+          <a href="#doors">Backend &amp; APIs</a>
+          <a href="#doors">AI &amp; ML</a>
+          <a href="#work">Projects</a>
+        </div>
+        <div class="foot__col">
+          <p class="foot__k">Navigate</p>
+          <a href="#home">Home</a>
+          <a href="#story">My story</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div class="foot__col">
+          <p class="foot__k">Status</p>
+          <span>Available for work</span>
+          <span>Kolkata, India</span>
+          <span class="foot__time">Local time <b class="tnum" data-foot-time>--:--</b></span>
+        </div>
+      </footer>
+      <div class="foot__end">
+        <span>© <span data-now-year>2026</span> Pawan Kumar.</span>
+        <span>Built with three.js and a lot of cream.</span>
+        <a href="#home">Back to top ↑</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>
