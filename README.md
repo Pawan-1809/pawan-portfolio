@@ -1,18 +1,19 @@
 # Pawan Kumar — portfolio
 
 Single-page portfolio in cream, ink and brass: a three.js sculpture in the hero,
-a notepad card that flips through roles, five skill doors that swing open, six
-project cards pulled from GitHub, and a problem-solving section read live off
-Codolio. Dark mode hangs off a pull-cord on the right.
+a notepad card that flips through roles, five skill doors that open into a
+full-screen room with the skills laid out as cards, six project cards pulled
+from GitHub, and a two-part code section (problem solving and development) read
+live off Codolio. Dark mode hangs off a pull-cord on the right.
 
 Live: https://pawan-portfolio-navy.vercel.app/
 
 ## Files
 
 ```
-index.html              all markup (hero, doors, work, DSA, story, contact)
+index.html              all markup (hero, doors, portal, work, code, story, contact)
 assets/styles.css       design tokens at the top, then every section
-assets/app.js           clock, role rotator, doors, timeline, cord, three.js, DSA counters
+assets/app.js           clock, role rotator, door portal, timeline, cord, three.js, counters
 assets/img/*.webp       project card images (AI renders, 800x600)
 build.py                inlines everything into dist/index.html
 dist/index.html         the built single file that gets deployed
@@ -28,7 +29,7 @@ Then open http://localhost:8000
 
     python3 build.py
 
-`dist/index.html` is one self-contained file (about 210 KB) with the CSS, the JS
+`dist/index.html` is one self-contained file (about 225 KB) with the CSS, the JS
 and the images inlined. Drag it onto https://vercel.com/new, or run `vercel` in
 `dist/`. The current deploy is the Vercel project `pawan-portfolio`.
 
