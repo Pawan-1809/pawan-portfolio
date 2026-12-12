@@ -297,8 +297,8 @@ html[data-theme="dark"] .stage::before{background:radial-gradient(ellipse at cen
 .door[data-color="sage"] .door__panel{background-color:#6E7F5C}
 .door[data-color="rust"] .door__panel{background-color:#A8501F}
 .door[data-color="ink"] .door__panel{background-color:#1D1B19}
-.door:hover .door__panel,.door:focus-visible .door__panel,.door.is-hot .door__panel{transform:rotateY(-62deg);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),-18px 18px 40px -22px rgba(0,0,0,.7)}
-.door:hover .door__room,.door:focus-visible .door__room,.door.is-hot .door__room{opacity:1}
+.door:hover .door__panel,.door.is-hot .door__panel{transform:rotateY(-62deg);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),-18px 18px 40px -22px rgba(0,0,0,.7)}
+.door:hover .door__room,.door.is-hot .door__room{opacity:1}
 .door__plate{
   position:absolute;top:26%;left:50%;transform:translateX(-50%);
   padding:.42rem .55rem;border-radius:3px;text-align:center;
@@ -528,7 +528,7 @@ html[data-theme="dark"] .stage::before{background:radial-gradient(ellipse at cen
 }
 .door__room::before{
   content:"";position:absolute;left:0;right:0;bottom:0;height:32%;
-  background:linear-gradient(180deg,#6B3E1D,#2C190B);
+  background:linear-gradient(180deg,var(--room-mid,#6B3E1D),var(--room-dark,#2C190B));
 }
 .door__room::after{
   content:"";position:absolute;left:12%;right:12%;bottom:26%;height:1px;background:rgba(255,236,205,.35);
@@ -576,7 +576,7 @@ html[data-theme="dark"] .stage::before{background:radial-gradient(ellipse at cen
 .door[data-color="sage"] .door__panel{background-color:#6E7F5C}
 .door[data-color="rust"] .door__panel{background-color:#A8501F}
 .door[data-color="ink"] .door__panel{background-color:#1D1B19}
-.door:hover .door__panel,.door:focus-visible .door__panel,.door.is-hot .door__panel,.door.is-open .door__panel{
+.door:hover .door__panel,.door.is-hot .door__panel,.door.is-open .door__panel{
   transform:rotateY(-58deg);
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),-22px 22px 46px -22px rgba(0,0,0,.72);
 }
@@ -747,6 +747,7 @@ html.portal-lock{overflow:hidden}
   transition:opacity .18s linear;
 }
 .portal{position:fixed;inset:0;z-index:90;pointer-events:none;visibility:hidden}
+.portal:not(.is-open) .portal__motes i{animation-play-state:paused}
 .portal.is-open{visibility:visible;pointer-events:auto}
 
 /* the doorway itself, grown until it is the whole screen */
@@ -875,8 +876,8 @@ html.portal-lock{overflow:hidden}
 /* the corridor recedes behind you */
 .doors.is-entering .doors__rail{
   transform:scale(calc(1 - .05 * var(--p,0)));
-  filter:blur(calc(var(--p,0) * 2px));
   opacity:calc(1 - .6 * var(--p,0));
+  transition:opacity .2s linear;
 }
 .doors.is-entering .wrap{opacity:calc(1 - .55 * var(--p,0))}
 .doors.is-entering .door.is-open .door__panel{
@@ -900,3 +901,27 @@ html.portal-lock{overflow:hidden}
   .portal__motes{display:none}
   .portal.is-live .pcard{animation:none}
 }
+
+/* ---------- rooms take the colour of their door ---------- */
+.door[data-color="navy"] .door__room{background:radial-gradient(120% 88% at 50% 12%,#E4EBF7 0%,#8FA4CE 24%,#33497A 58%,#16233D 100%);--room-mid:#16233D;--room-dark:#0A1220)}
+.door[data-color="plum"] .door__room{background:radial-gradient(120% 88% at 50% 12%,#F4DFEC 0%,#B47A9E 24%,#5F3555 58%,#2C1628 100%);--room-mid:#2C1628;--room-dark:#170B15)}
+.door[data-color="sage"] .door__room{background:radial-gradient(120% 88% at 50% 12%,#EEF2DE 0%,#AEBE92 24%,#6E7F5C 58%,#35422B 100%);--room-mid:#35422B;--room-dark:#1B2216)}
+.door[data-color="rust"] .door__room{background:radial-gradient(120% 88% at 50% 12%,#FFE6D0 0%,#E09359 24%,#A8501F 58%,#5C2B0F 100%);--room-mid:#5C2B0F;--room-dark:#2B1307)}
+.door[data-color="ink"]  .door__room{background:radial-gradient(120% 88% at 50% 12%,#EDE7DD 0%,#9A9186 24%,#3A3531 58%,#1A1816 100%);--room-mid:#1A1816;--room-dark:#0C0B0A)}
+
+.portal[data-room="navy"] .portal__aperture{--room-mid:#16233D;--room-dark:#0A1220;background:radial-gradient(120% 86% at 50% 0%,#E4EBF7 0%,#8FA4CE 12%,#33497A 30%,#16233D 62%,#0A1220 100%)}
+.portal[data-room="plum"] .portal__aperture{--room-mid:#2C1628;--room-dark:#170B15;background:radial-gradient(120% 86% at 50% 0%,#F4DFEC 0%,#B47A9E 12%,#5F3555 30%,#2C1628 62%,#170B15 100%)}
+.portal[data-room="sage"] .portal__aperture{--room-mid:#35422B;--room-dark:#1B2216;background:radial-gradient(120% 86% at 50% 0%,#EEF2DE 0%,#AEBE92 12%,#6E7F5C 30%,#35422B 62%,#1B2216 100%)}
+.portal[data-room="rust"] .portal__aperture{--room-mid:#5C2B0F;--room-dark:#2B1307;background:radial-gradient(120% 86% at 50% 0%,#FFE6D0 0%,#E09359 12%,#A8501F 30%,#5C2B0F 62%,#2B1307 100%)}
+.portal[data-room="ink"]  .portal__aperture{--room-mid:#1A1816;--room-dark:#0C0B0A;background:radial-gradient(120% 86% at 50% 0%,#EDE7DD 0%,#9A9186 12%,#3A3531 30%,#1A1816 62%,#0C0B0A 100%)}
+.pa__floor{background:linear-gradient(180deg,rgba(0,0,0,0),var(--room-mid,#3A2010) 42%,var(--room-dark,#1A0D05))}
+
+/* the leaf and its light follow the progress value, so a stalled frame or an
+   interrupted close can never leave a door standing open */
+.doors .door.is-open .door__panel{transform:rotateY(calc(-58deg - var(--leaf,0) * 47deg))}
+.doors .door.is-open .door__room{opacity:calc(.3 + .7 * var(--leaf,0))}
+.doors .door.is-open .door__spill{opacity:calc(var(--leaf,0))}
+
+/* keyboard focus gets a ring, not an open door: a door that stays swung open after
+   the room closes reads as broken */
+.door:focus-visible{outline:2px solid var(--brass);outline-offset:8px;border-radius:140px 140px 14px 14px}

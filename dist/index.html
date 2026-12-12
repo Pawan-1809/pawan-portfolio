@@ -309,8 +309,8 @@ html[data-theme="dark"] .stage::before{background:radial-gradient(ellipse at cen
 .door[data-color="sage"] .door__panel{background-color:#6E7F5C}
 .door[data-color="rust"] .door__panel{background-color:#A8501F}
 .door[data-color="ink"] .door__panel{background-color:#1D1B19}
-.door:hover .door__panel,.door:focus-visible .door__panel,.door.is-hot .door__panel{transform:rotateY(-62deg);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),-18px 18px 40px -22px rgba(0,0,0,.7)}
-.door:hover .door__room,.door:focus-visible .door__room,.door.is-hot .door__room{opacity:1}
+.door:hover .door__panel,.door.is-hot .door__panel{transform:rotateY(-62deg);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),-18px 18px 40px -22px rgba(0,0,0,.7)}
+.door:hover .door__room,.door.is-hot .door__room{opacity:1}
 .door__plate{
   position:absolute;top:26%;left:50%;transform:translateX(-50%);
   padding:.42rem .55rem;border-radius:3px;text-align:center;
@@ -540,7 +540,7 @@ html[data-theme="dark"] .stage::before{background:radial-gradient(ellipse at cen
 }
 .door__room::before{
   content:"";position:absolute;left:0;right:0;bottom:0;height:32%;
-  background:linear-gradient(180deg,#6B3E1D,#2C190B);
+  background:linear-gradient(180deg,var(--room-mid,#6B3E1D),var(--room-dark,#2C190B));
 }
 .door__room::after{
   content:"";position:absolute;left:12%;right:12%;bottom:26%;height:1px;background:rgba(255,236,205,.35);
@@ -588,7 +588,7 @@ html[data-theme="dark"] .stage::before{background:radial-gradient(ellipse at cen
 .door[data-color="sage"] .door__panel{background-color:#6E7F5C}
 .door[data-color="rust"] .door__panel{background-color:#A8501F}
 .door[data-color="ink"] .door__panel{background-color:#1D1B19}
-.door:hover .door__panel,.door:focus-visible .door__panel,.door.is-hot .door__panel,.door.is-open .door__panel{
+.door:hover .door__panel,.door.is-hot .door__panel,.door.is-open .door__panel{
   transform:rotateY(-58deg);
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),-22px 22px 46px -22px rgba(0,0,0,.72);
 }
@@ -759,6 +759,7 @@ html.portal-lock{overflow:hidden}
   transition:opacity .18s linear;
 }
 .portal{position:fixed;inset:0;z-index:90;pointer-events:none;visibility:hidden}
+.portal:not(.is-open) .portal__motes i{animation-play-state:paused}
 .portal.is-open{visibility:visible;pointer-events:auto}
 
 /* the doorway itself, grown until it is the whole screen */
@@ -887,8 +888,8 @@ html.portal-lock{overflow:hidden}
 /* the corridor recedes behind you */
 .doors.is-entering .doors__rail{
   transform:scale(calc(1 - .05 * var(--p,0)));
-  filter:blur(calc(var(--p,0) * 2px));
   opacity:calc(1 - .6 * var(--p,0));
+  transition:opacity .2s linear;
 }
 .doors.is-entering .wrap{opacity:calc(1 - .55 * var(--p,0))}
 .doors.is-entering .door.is-open .door__panel{
@@ -912,6 +913,30 @@ html.portal-lock{overflow:hidden}
   .portal__motes{display:none}
   .portal.is-live .pcard{animation:none}
 }
+
+/* ---------- rooms take the colour of their door ---------- */
+.door[data-color="navy"] .door__room{background:radial-gradient(120% 88% at 50% 12%,#E4EBF7 0%,#8FA4CE 24%,#33497A 58%,#16233D 100%);--room-mid:#16233D;--room-dark:#0A1220)}
+.door[data-color="plum"] .door__room{background:radial-gradient(120% 88% at 50% 12%,#F4DFEC 0%,#B47A9E 24%,#5F3555 58%,#2C1628 100%);--room-mid:#2C1628;--room-dark:#170B15)}
+.door[data-color="sage"] .door__room{background:radial-gradient(120% 88% at 50% 12%,#EEF2DE 0%,#AEBE92 24%,#6E7F5C 58%,#35422B 100%);--room-mid:#35422B;--room-dark:#1B2216)}
+.door[data-color="rust"] .door__room{background:radial-gradient(120% 88% at 50% 12%,#FFE6D0 0%,#E09359 24%,#A8501F 58%,#5C2B0F 100%);--room-mid:#5C2B0F;--room-dark:#2B1307)}
+.door[data-color="ink"]  .door__room{background:radial-gradient(120% 88% at 50% 12%,#EDE7DD 0%,#9A9186 24%,#3A3531 58%,#1A1816 100%);--room-mid:#1A1816;--room-dark:#0C0B0A)}
+
+.portal[data-room="navy"] .portal__aperture{--room-mid:#16233D;--room-dark:#0A1220;background:radial-gradient(120% 86% at 50% 0%,#E4EBF7 0%,#8FA4CE 12%,#33497A 30%,#16233D 62%,#0A1220 100%)}
+.portal[data-room="plum"] .portal__aperture{--room-mid:#2C1628;--room-dark:#170B15;background:radial-gradient(120% 86% at 50% 0%,#F4DFEC 0%,#B47A9E 12%,#5F3555 30%,#2C1628 62%,#170B15 100%)}
+.portal[data-room="sage"] .portal__aperture{--room-mid:#35422B;--room-dark:#1B2216;background:radial-gradient(120% 86% at 50% 0%,#EEF2DE 0%,#AEBE92 12%,#6E7F5C 30%,#35422B 62%,#1B2216 100%)}
+.portal[data-room="rust"] .portal__aperture{--room-mid:#5C2B0F;--room-dark:#2B1307;background:radial-gradient(120% 86% at 50% 0%,#FFE6D0 0%,#E09359 12%,#A8501F 30%,#5C2B0F 62%,#2B1307 100%)}
+.portal[data-room="ink"]  .portal__aperture{--room-mid:#1A1816;--room-dark:#0C0B0A;background:radial-gradient(120% 86% at 50% 0%,#EDE7DD 0%,#9A9186 12%,#3A3531 30%,#1A1816 62%,#0C0B0A 100%)}
+.pa__floor{background:linear-gradient(180deg,rgba(0,0,0,0),var(--room-mid,#3A2010) 42%,var(--room-dark,#1A0D05))}
+
+/* the leaf and its light follow the progress value, so a stalled frame or an
+   interrupted close can never leave a door standing open */
+.doors .door.is-open .door__panel{transform:rotateY(calc(-58deg - var(--leaf,0) * 47deg))}
+.doors .door.is-open .door__room{opacity:calc(.3 + .7 * var(--leaf,0))}
+.doors .door.is-open .door__spill{opacity:calc(var(--leaf,0))}
+
+/* keyboard focus gets a ring, not an open door: a door that stays swung open after
+   the room closes reads as broken */
+.door:focus-visible{outline:2px solid var(--brass);outline-offset:8px;border-radius:140px 140px 14px 14px}
 
 </style>
 </head>
@@ -1655,7 +1680,7 @@ html.portal-lock{overflow:hidden}
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var geo = { w: 200, h: 420, dx: 0, dy: 0, k: 6 };
-  var pNow = 0, rafId = null, isOpen = false, lastDoor = null;
+  var pNow = 0, rafId = null, isOpen = false, lastDoor = null, suppressHot = false;
 
   function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
   function seg(p, a, b) { return clamp01((p - a) / (b - a)); }
@@ -1708,9 +1733,9 @@ html.portal-lock{overflow:hidden}
 
   function render(p) {
     pNow = p;
-    var leaf = easeOut(seg(p, 0, .34));
-    var ap = easeInOut(seg(p, .28, .84));
-    var content = easeOut(seg(p, .52, .94));
+    var leaf = easeOut(seg(p, 0, .30));
+    var ap = easeInOut(seg(p, .24, .86));
+    var content = easeOut(seg(p, .56, .97));
     var s = 1 + (geo.k - 1) * ap;
     if (doorsEl) {
       doorsEl.style.setProperty('--p', p.toFixed(4));
@@ -1752,6 +1777,8 @@ html.portal-lock{overflow:hidden}
     lastDoor = door;
     measure(door);
     buildCards(key);
+    portalEl.setAttribute('data-room', door.getAttribute('data-color') || 'amber');
+    if (apertureEl) apertureEl.style.willChange = 'transform, opacity';
     render(0);
     doorEls.forEach(function (d) { d.classList.remove('is-open'); });
     door.classList.add('is-open');
@@ -1759,7 +1786,8 @@ html.portal-lock{overflow:hidden}
     document.documentElement.classList.add('portal-lock');
     portalEl.classList.add('is-open');
     portalEl.setAttribute('aria-hidden', 'false');
-    animateTo(1, 1250, function () {
+    animateTo(1, 1900, function () {
+      if (apertureEl) apertureEl.style.willChange = 'auto';
       if (pBackEl) { try { pBackEl.focus({ preventScroll: true }); } catch (err) { pBackEl.focus(); } }
     });
   }
@@ -1771,21 +1799,40 @@ html.portal-lock{overflow:hidden}
     if (document.activeElement && portalEl && portalEl.contains(document.activeElement)) {
       try { document.activeElement.blur(); } catch (err) {}
     }
-    animateTo(0, 820, function () {
+    var closed = false;
+    function finishClose() {
+      if (closed) return;
+      closed = true;
       if (portalEl) {
         portalEl.classList.remove('is-open');
         portalEl.setAttribute('aria-hidden', 'true');
+        portalEl.removeAttribute('data-room');
       }
+      if (apertureEl) apertureEl.style.willChange = 'auto';
       if (doorsEl) doorsEl.classList.remove('is-entering');
       document.documentElement.classList.remove('portal-lock');
-      doorEls.forEach(function (d) { d.classList.remove('is-open'); });
-      if (lastDoor) { try { lastDoor.focus({ preventScroll: true }); } catch (err) {} }
-    });
+      doorEls.forEach(function (d) {
+        d.classList.remove('is-open');
+        d.classList.remove('is-hot');
+      });
+      if (lastDoor) {
+        /* the door has tabindex, so focus() fires the focus handler and would swing
+           the leaf open again. Restore focus without the hover/focus highlight. */
+        suppressHot = true;
+        try { lastDoor.focus({ preventScroll: true }); } catch (err) {}
+        setTimeout(function () { suppressHot = false; }, 60);
+      }
+    }
+    animateTo(0, 1300, finishClose);
+    /* safety net: if the tab is backgrounded mid-close the frames stop, so make sure
+       the corridor still ends up shut. */
+    setTimeout(finishClose, 1500);
   }
 
   doorEls.forEach(function (door) {
     var key = door.getAttribute('data-panel');
     function hot() {
+      if (suppressHot) return;
       doorEls.forEach(function (d) { if (d !== door) d.classList.remove('is-hot'); });
       door.classList.add('is-hot');
       if (cursorEl) {
@@ -1795,7 +1842,6 @@ html.portal-lock{overflow:hidden}
     }
     function cool() { if (cursorEl) cursorEl.classList.remove('is-door'); }
     door.addEventListener('mouseenter', hot);
-    door.addEventListener('focus', hot);
     door.addEventListener('mouseleave', cool);
     door.addEventListener('blur', cool);
     door.addEventListener('click', function () { openDoor(door, key); });
@@ -2031,7 +2077,11 @@ html.portal-lock{overflow:hidden}
   var canvas = document.getElementById('scene');
   if (canvas && !reduce) {
     var stage = document.getElementById('stage');
-    import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js').then(function (THREE) {
+    var sceneStarted = false;
+    var startScene = function () {
+      if (sceneStarted) return;
+      sceneStarted = true;
+      import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js').then(function (THREE) {
       var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.shadowMap.enabled = true;
@@ -2158,9 +2208,21 @@ html.portal-lock{overflow:hidden}
         core.material.metalness = isDark ? 0.35 : 0.18;
       };
       window.__sceneTheme(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
-    }).catch(function () {
-      root.classList.add('no-webgl');
-    });
+      }).catch(function () {
+        root.classList.add('no-webgl');
+      });
+    };
+
+    /* lazy: three.js only downloads once the hero is near the viewport, so a phone
+       opening the page on a deep anchor never pays for it. */
+    if ('IntersectionObserver' in window && stage) {
+      var sceneObs = new IntersectionObserver(function (es) {
+        if (es[0] && es[0].isIntersecting) { sceneObs.disconnect(); startScene(); }
+      }, { rootMargin: '300px 0px' });
+      sceneObs.observe(stage);
+    } else {
+      startScene();
+    }
   } else {
     root.classList.add('no-webgl');
   }

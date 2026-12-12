@@ -125,7 +125,7 @@
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var geo = { w: 200, h: 420, dx: 0, dy: 0, k: 6 };
-  var pNow = 0, rafId = null, isOpen = false, lastDoor = null;
+  var pNow = 0, rafId = null, isOpen = false, lastDoor = null, suppressHot = false;
 
   function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
   function seg(p, a, b) { return clamp01((p - a) / (b - a)); }
@@ -178,9 +178,9 @@
 
   function render(p) {
     pNow = p;
-    var leaf = easeOut(seg(p, 0, .34));
-    var ap = easeInOut(seg(p, .28, .84));
-    var content = easeOut(seg(p, .52, .94));
+    var leaf = easeOut(seg(p, 0, .30));
+    var ap = easeInOut(seg(p, .24, .86));
+    var content = easeOut(seg(p, .56, .97));
     var s = 1 + (geo.k - 1) * ap;
     if (doorsEl) {
       doorsEl.style.setProperty('--p', p.toFixed(4));
@@ -222,6 +222,8 @@
     lastDoor = door;
     measure(door);
     buildCards(key);
+    portalEl.setAttribute('data-room', door.getAttribute('data-color') || 'amber');
+    if (apertureEl) apertureEl.style.willChange = 'transform, opacity';
     render(0);
     doorEls.forEach(function (d) { d.classList.remove('is-open'); });
     door.classList.add('is-open');
@@ -229,7 +231,8 @@
     document.documentElement.classList.add('portal-lock');
     portalEl.classList.add('is-open');
     portalEl.setAttribute('aria-hidden', 'false');
-    animateTo(1, 1250, function () {
+    animateTo(1, 1900, function () {
+      if (apertureEl) apertureEl.style.willChange = 'auto';
       if (pBackEl) { try { pBackEl.focus({ preventScroll: true }); } catch (err) { pBackEl.focus(); } }
     });
   }
@@ -241,21 +244,40 @@
     if (document.activeElement && portalEl && portalEl.contains(document.activeElement)) {
       try { document.activeElement.blur(); } catch (err) {}
     }
-    animateTo(0, 820, function () {
+    var closed = false;
+    function finishClose() {
+      if (closed) return;
+      closed = true;
       if (portalEl) {
         portalEl.classList.remove('is-open');
         portalEl.setAttribute('aria-hidden', 'true');
+        portalEl.removeAttribute('data-room');
       }
+      if (apertureEl) apertureEl.style.willChange = 'auto';
       if (doorsEl) doorsEl.classList.remove('is-entering');
       document.documentElement.classList.remove('portal-lock');
-      doorEls.forEach(function (d) { d.classList.remove('is-open'); });
-      if (lastDoor) { try { lastDoor.focus({ preventScroll: true }); } catch (err) {} }
-    });
+      doorEls.forEach(function (d) {
+        d.classList.remove('is-open');
+        d.classList.remove('is-hot');
+      });
+      if (lastDoor) {
+        /* the door has tabindex, so focus() fires the focus handler and would swing
+           the leaf open again. Restore focus without the hover/focus highlight. */
+        suppressHot = true;
+        try { lastDoor.focus({ preventScroll: true }); } catch (err) {}
+        setTimeout(function () { suppressHot = false; }, 60);
+      }
+    }
+    animateTo(0, 1300, finishClose);
+    /* safety net: if the tab is backgrounded mid-close the frames stop, so make sure
+       the corridor still ends up shut. */
+    setTimeout(finishClose, 1500);
   }
 
   doorEls.forEach(function (door) {
     var key = door.getAttribute('data-panel');
     function hot() {
+      if (suppressHot) return;
       doorEls.forEach(function (d) { if (d !== door) d.classList.remove('is-hot'); });
       door.classList.add('is-hot');
       if (cursorEl) {
@@ -265,7 +287,6 @@
     }
     function cool() { if (cursorEl) cursorEl.classList.remove('is-door'); }
     door.addEventListener('mouseenter', hot);
-    door.addEventListener('focus', hot);
     door.addEventListener('mouseleave', cool);
     door.addEventListener('blur', cool);
     door.addEventListener('click', function () { openDoor(door, key); });
@@ -501,7 +522,11 @@
   var canvas = document.getElementById('scene');
   if (canvas && !reduce) {
     var stage = document.getElementById('stage');
-    import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js').then(function (THREE) {
+    var sceneStarted = false;
+    var startScene = function () {
+      if (sceneStarted) return;
+      sceneStarted = true;
+      import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js').then(function (THREE) {
       var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.shadowMap.enabled = true;
@@ -628,9 +653,21 @@
         core.material.metalness = isDark ? 0.35 : 0.18;
       };
       window.__sceneTheme(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
-    }).catch(function () {
-      root.classList.add('no-webgl');
-    });
+      }).catch(function () {
+        root.classList.add('no-webgl');
+      });
+    };
+
+    /* lazy: three.js only downloads once the hero is near the viewport, so a phone
+       opening the page on a deep anchor never pays for it. */
+    if ('IntersectionObserver' in window && stage) {
+      var sceneObs = new IntersectionObserver(function (es) {
+        if (es[0] && es[0].isIntersecting) { sceneObs.disconnect(); startScene(); }
+      }, { rootMargin: '300px 0px' });
+      sceneObs.observe(stage);
+    } else {
+      startScene();
+    }
   } else {
     root.classList.add('no-webgl');
   }
