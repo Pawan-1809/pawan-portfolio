@@ -416,8 +416,8 @@ html[data-theme="dark"] .stage::before{background:radial-gradient(ellipse at cen
 }
 .contact .wrap{position:relative;z-index:1}
 .contact__portrait{
-  position:absolute;top:clamp(-1rem,1.5vh,1.5rem);right:clamp(0rem,1.5vw,2rem);
-  height:min(76%,620px);width:auto;z-index:0;pointer-events:none;opacity:.96;
+  position:absolute;top:clamp(4.5rem,11vh,7.5rem);right:clamp(0rem,1.5vw,2rem);
+  height:min(64%,520px);width:auto;z-index:0;pointer-events:none;opacity:.96;
   filter:grayscale(.1) contrast(1.03) brightness(.99) drop-shadow(0 0 34px rgba(201,166,107,.22));
   -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 72%,rgba(0,0,0,.4) 90%,transparent 100%);
   mask-image:linear-gradient(180deg,#000 0%,#000 72%,rgba(0,0,0,.4) 90%,transparent 100%);
